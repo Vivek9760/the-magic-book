@@ -84,6 +84,9 @@ function render() {
   const app = document.getElementById("app");
 
   if (state.screen === "cover") {
+    const params = new URLSearchParams(window.location.search);
+    const userName = params.get("name") || "Vivek";
+
     app.innerHTML = `
     <div class="screen">
       <div class="scene">
@@ -94,7 +97,7 @@ function render() {
             <div class="cover-shimmer"></div>
             <div class="cover-emblem">📖</div>
             <div class="cover-divider"></div>
-            <div class="cover-title">Vivek's<br>MAGIC<br>BOOK</div>
+            <div class="cover-title">${userName}'s<br>MAGIC<br>BOOK</div>
             <div class="cover-divider"></div>
             <div class="cover-subtitle">A Mystical Mind Game</div>
             <div class="cover-click-hint">~ Touch to Open ~</div>
